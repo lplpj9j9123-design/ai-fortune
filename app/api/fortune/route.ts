@@ -51,6 +51,10 @@ export async function POST(request: Request) {
 11. advice 請回傳五點建議，每一點以換行分隔，不要自行加入重複編號。
 12. overallComment 必須用 50~100 字總結整體命盤。
 13. JSON 必須可以直接 JSON.parse()，不可有任何多餘內容。
+14. masterSpeech 必須用第一人稱命理師口吻說話。
+15. 長度約150~250字。
+16. 開頭必須稱呼「命主 ${body.name}」。
+17. 語氣要神秘、沉穩、有古風，但要自然，不要過度浮誇。
 
 JSON 格式如下：
 
@@ -92,6 +96,7 @@ JSON 格式如下：
   "luckyColor":"紅色",
 
   "luckyNumber":"8"
+  "masterSpeech":"命主XXX，我已推演你的命盤。從八字來看……",
 }
 `;
 
@@ -120,7 +125,7 @@ JSON 格式如下：
     
     const ai = JSON.parse(content);
 
-    const result: FortuneResponse = {
+    const result = {
       wealth: ai.wealth ?? "",
       health: ai.health ?? "",
       personalityScore: ai.personalityScore ?? 0,
@@ -129,6 +134,7 @@ JSON 格式如下：
   loveScore: ai.loveScore ?? 0,
   healthScore: ai.healthScore ?? 0,
   overallComment: ai.overallComment ?? "",
+  masterSpeech: ai.masterSpeech ?? "",
       name: body.name,
       gender: body.gender,
       birthDate: body.birthDate,
